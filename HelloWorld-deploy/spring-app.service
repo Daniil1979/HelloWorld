@@ -1,0 +1,15 @@
+[Unit]
+Description=Spring Boot Docker App (HelloWorld)
+After=network.target docker.service
+Requires=docker.service
+
+[Service]
+Restart=always
+RestartSec=5
+ExecStart=/usr/bin/docker run --rm --name spring-app -p 8080:8080 spring-app
+ExecStop=/usr/bin/docker stop spring-app
+TimeoutStartSec=0
+User=root
+
+[Install]
+WantedBy=multi-user.target
